@@ -10,9 +10,6 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
 MODELS_DIR = BASE_DIR / "models"
@@ -24,9 +21,6 @@ LOGS_DIR = BASE_DIR / "logs"
 for _dir in (ASSETS_DIR, MODELS_DIR, DATABASE_DIR, REPORTS_DIR, EXPORTS_DIR, LOGS_DIR):
     _dir.mkdir(parents=True, exist_ok=True)
 
-# ---------------------------------------------------------------------------
-# Environment variables
-# ---------------------------------------------------------------------------
 load_dotenv(BASE_DIR / ".env")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
@@ -43,9 +37,6 @@ APP_NAME = "MindMetrics AI"
 APP_TAGLINE = "AI-Powered Student Lifestyle & Stress Intelligence Platform"
 APP_VERSION = "1.0.0"
 
-# ---------------------------------------------------------------------------
-# ML constants
-# ---------------------------------------------------------------------------
 MODEL_PATH = MODELS_DIR / "stress_model.joblib"
 MODEL_METADATA_PATH = MODELS_DIR / "model_metadata.joblib"
 SCALER_PATH = MODELS_DIR / "scaler.joblib"
