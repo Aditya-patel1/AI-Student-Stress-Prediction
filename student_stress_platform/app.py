@@ -33,9 +33,6 @@ from views.reports_page import render_reports_page
 from views.admin_page import render_admin_page
 from views.tools_page import render_tools_page
 
-# ---------------------------------------------------------------------------
-# Page config (must be the first Streamlit call)
-# ---------------------------------------------------------------------------
 st.set_page_config(
     page_title=f"{APP_NAME} | Student Wellness Platform",
     page_icon="🧠",
@@ -61,17 +58,11 @@ init_session_state()
 inject_global_css(dark_mode=st.session_state.dark_mode)
 
 
-# ---------------------------------------------------------------------------
-# Unauthenticated flow
-# ---------------------------------------------------------------------------
 if not is_authenticated():
     render_auth_page()
     st.stop()
 
 
-# ---------------------------------------------------------------------------
-# Authenticated flow
-# ---------------------------------------------------------------------------
 user = current_user()
 role = current_role()
 # Temporary Fix
@@ -135,9 +126,6 @@ with st.sidebar:
         logout()
         st.rerun()
 
-# ---------------------------------------------------------------------------
-# Route
-# ---------------------------------------------------------------------------
 PAGE_RENDERERS = {
     "Dashboard": render_dashboard_page,
     "AI Prediction": render_prediction_page,
